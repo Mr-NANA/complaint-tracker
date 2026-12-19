@@ -44,18 +44,24 @@ export default function StudentDashboard() {
   return (
     <DashboardLayout
       title="Your complaints"
-      description="Keep track of issues you have reported to your campus."
-      action={<Link className="button button-primary" to="/student/new">+ New complaint</Link>}
+      description="Welcome back. Track your reports and stay up to date with campus support."
+      action={<Link className="button button-primary" to="/student/new"><span aria-hidden="true">＋</span> New complaint</Link>}
     >
       {error && <p className="alert alert-error" role="alert">{error}</p>}
       {message && <p className="alert alert-success" role="status">{message}</p>}
       {loading ? <p className="loading-message" role="status">Loading your complaints...</p> : (
         complaints.length ? (
-          <section className="complaint-list" aria-label="Your complaints">
-            {complaints.map((complaint) => (
-              <ComplaintCard key={complaint._id} complaint={complaint} busy={busyId === complaint._id} onDelete={deleteComplaint} />
-            ))}
-          </section>
+          <>
+            <section className="list-heading" aria-label="Complaint list summary">
+              <div><h2>Recent reports</h2><p>Your submitted complaints and their latest status.</p></div>
+              <span className="result-count">{complaints.length} {complaints.length === 1 ? 'report' : 'reports'}</span>
+            </section>
+            <section className="complaint-list" aria-label="Your complaints">
+              {complaints.map((complaint) => (
+                <ComplaintCard key={complaint._id} complaint={complaint} busy={busyId === complaint._id} onDelete={deleteComplaint} />
+              ))}
+            </section>
+          </>
         ) : (
           <section className="empty-state">
             <div className="empty-icon">+</div>

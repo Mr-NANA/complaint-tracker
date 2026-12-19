@@ -61,8 +61,17 @@ export default function AdminDashboard() {
   };
 
   return (
-    <DashboardLayout title="Complaint overview" description="Review reports and keep students informed about progress.">
+    <DashboardLayout title="Complaint overview" description="Review and manage campus reports submitted by students.">
+      <section className="welcome-panel">
+        <div>
+          <p className="welcome-kicker">CAMPUS SUPPORT WORKSPACE</p>
+          <h2>Every report deserves a response.</h2>
+          <p>Review incoming complaints and keep their status up to date.</p>
+        </div>
+        <span className="welcome-art" aria-hidden="true">CC</span>
+      </section>
       <section className="filter-panel" aria-label="Filter complaints">
+        <div className="filter-heading"><span className="filter-icon" aria-hidden="true">⌕</span><strong>Filter reports</strong></div>
         <label>Status
           <select value={filters.status} onChange={(event) => setFilters({ ...filters, status: event.target.value })}>
             <option value="">All statuses</option>
@@ -96,11 +105,17 @@ export default function AdminDashboard() {
       {message && <p className="alert alert-success" role="status">{message}</p>}
       {loading ? <p className="loading-message" role="status">Loading complaints...</p> : (
         complaints.length ? (
-          <section className="complaint-list" aria-label="All complaints">
-            {complaints.map((complaint) => (
-              <ComplaintCard key={complaint._id} complaint={complaint} admin busy={busyId === complaint._id} onDelete={deleteComplaint} onStatusChange={updateStatus} />
-            ))}
-          </section>
+          <>
+            <section className="list-heading" aria-label="Filtered complaint results">
+              <div><h2>All reports</h2><p>Review details and take action on each report.</p></div>
+              <span className="result-count">{complaints.length} {complaints.length === 1 ? 'result' : 'results'}</span>
+            </section>
+            <section className="complaint-list" aria-label="All complaints">
+              {complaints.map((complaint) => (
+                <ComplaintCard key={complaint._id} complaint={complaint} admin busy={busyId === complaint._id} onDelete={deleteComplaint} onStatusChange={updateStatus} />
+              ))}
+            </section>
+          </>
         ) : (
           <section className="empty-state">
             <div className="empty-icon">✓</div>
