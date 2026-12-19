@@ -1,13 +1,22 @@
-// routes/complaintRoutes.js
-// Defines API routes for complaint operations
 const express = require('express');
+const {
+  getComplaints,
+  createComplaint,
+  getComplaintById,
+  updateComplaintStatus,
+  deleteComplaint
+} = require('../controllers/complaintController');
+const { protect, authorize } = require('../middleware/authMiddleware');
+
 const router = express.Router();
-const { getComplaints, createComplaint } = require('../controllers/complaintController');
 
-// GET all complaints
-router.route('/').get(getComplaints);
-
-// POST a new complaint
-router.route('/').post(createComplaint);
+router.use(protect);
+router.route('/')
+  .get(getComplaints)
+  .post(authorize('student'), createComplaint);
+router.patch('/:id/status', authorize('admin'), updateComplaintStatus);
+router.route('/:id')
+  .get(getComplaintById)
+  .delete(deleteComplaint);
 
 module.exports = router;
