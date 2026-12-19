@@ -34,6 +34,13 @@ export default function NewComplaintPage() {
       action={<Link className="button button-outline" to="/student">Back to complaints</Link>}
     >
       <section className="form-panel">
+        <div className="form-panel-heading">
+          <span className="form-heading-icon" aria-hidden="true">＋</span>
+          <div>
+            <h2>Tell us what happened</h2>
+            <p className="muted">Your report will be shared with the team best placed to help.</p>
+          </div>
+        </div>
         {error && <p className="alert alert-error" role="alert">{error}</p>}
         {success && <p className="alert alert-success" role="status">{success} <Link to="/student">View your complaints</Link></p>}
         <form className="form-stack complaint-form" onSubmit={handleSubmit}>
